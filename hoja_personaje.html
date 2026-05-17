@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Hoja de Personaje</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #5a5040;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    font-family: 'Cinzel', serif;
+    min-height: 100vh;
+  }
+
+  .sheet-wrapper {
+    width: 900px;
+    max-width: 100%;
+    background: #7a6e5a;
+    border: 8px solid #1a1200;
+    border-radius: 4px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .corner-deco {
+    position: absolute;
+    width: 80px; height: 80px;
+    background: radial-gradient(circle, #1a1200 0%, transparent 70%);
+    opacity: 0.5;
+  }
+  .corner-deco.tl { top: 0; left: 0; }
+  .corner-deco.tr { top: 0; right: 0; }
+  .corner-deco.bl { bottom: 0; left: 0; }
+  .corner-deco.br { bottom: 0; right: 0; }
+
+  .border-flowers {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    border: 4px solid #2a1e00;
+    border-radius: 2px;
+    pointer-events: none;
+  }
+
+  .name-section {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+  }
+
+  .name-box {
+    background: rgba(240,220,150,0.25);
+    border: 2px solid #c8a830;
+    border-radius: 30px;
+    padding: 10px 24px;
+    width: 320px;
+    text-align: center;
+  }
+
+  .name-label {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 11px;
+    color: #c8a830;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+
+  .name-input {
+    background: transparent;
+    border: none;
+    border-bottom: 1.5px solid #c8a830;
+    color: #ffe090;
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    width: 100%;
+    text-align: center;
+    outline: none;
+  }
+  .name-input::placeholder { color: rgba(200,168,48,0.4); font-size: 13px; }
+
+  .attributes-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .attr-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .attr-label {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 12px;
+    color: #f0d060;
+    letter-spacing: 1px;
+    text-align: center;
+  }
+
+  .arrow-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #c8a830;
+    font-size: 20px;
+    line-height: 1;
+    padding: 2px 8px;
+    transition: color 0.15s, transform 0.1s;
+  }
+  .arrow-btn:hover { color: #ffe090; transform: scale(1.2); }
+  .arrow-btn:active { transform: scale(0.9); }
+
+  .attr-box {
+    border: 2.5px solid;
+    background: rgba(0,0,0,0.25);
+    width: 64px; height: 64px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 26px;
+    font-weight: 700;
+  }
+
+  .attr-box.fortaleza { border-color: #e84060; color: #ff8090; }
+  .attr-box.percepcion { border-color: #20d0d0; color: #80f0f0; }
+  .attr-box.apego { border-color: #a060e0; color: #d090ff; }
+  .attr-box.justicia { border-color: #20d0a0; color: #60ffcc; }
+
+  .attr-icon {
+    font-size: 32px;
+    margin-top: 4px;
+  }
+
+  .derived-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 16px;
+  }
+
+  .derived-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hex-bg {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+  }
+
+  .derived-icon-wrap {
+    position: relative;
+    width: 80px; height: 80px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .derived-value {
+    position: relative;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 22px;
+    font-weight: 700;
+    z-index: 2;
+  }
+
+  .derived-label {
+    font-size: 11px;
+    color: #d4c080;
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
+
+  .dice-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: rgba(0,0,0,0.2);
+    border: 1.5px solid #8a7040;
+    padding: 12px;
+  }
+
+  .dice-value {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #f0d060;
+  }
+
+  .dice-label {
+    font-size: 10px;
+    color: #b09050;
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
+
+  .section-divider {
+    border: none;
+    border-top: 1px solid rgba(200,168,48,0.3);
+    margin: 16px 0;
+  }
+
+  .reset-btn {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid #8a7040;
+    color: #c8a830;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    padding: 6px 16px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    margin-top: 8px;
+    transition: all 0.2s;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .reset-btn:hover { background: rgba(200,168,48,0.15); color: #ffe090; }
+
+  .flash {
+    animation: flash 0.3s ease;
+  }
+  @keyframes flash {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+  }
+</style>
+</head>
+<body>
+
+<div class="sheet-wrapper">
+  <div class="border-flowers"></div>
+  <div class="corner-deco tl"></div>
+  <div class="corner-deco tr"></div>
+  <div class="corner-deco bl"></div>
+  <div class="corner-deco br"></div>
+
+  <!-- Nombre -->
+  <div class="name-section">
+    <div class="name-box">
+      <div class="name-label">✦ NOMBRE ✦</div>
+      <input class="name-input" id="charName" type="text" placeholder="Insertar nombre..." maxlength="30">
+    </div>
+  </div>
+
+  <!-- Atributos principales con flechas -->
+  <div class="attributes-row">
+
+    <div class="attr-card">
+      <div class="attr-label">Fortaleza</div>
+      <button class="arrow-btn" onclick="change('for',1)">▲</button>
+      <div class="attr-box fortaleza" id="val-for">0</div>
+      <button class="arrow-btn" onclick="change('for',-1)">▽</button>
+      <div class="attr-icon">🩸</div>
+    </div>
+
+    <div class="attr-card">
+      <div class="attr-label">Percepción</div>
+      <button class="arrow-btn" onclick="change('per',1)">▲</button>
+      <div class="attr-box percepcion" id="val-per">0</div>
+      <button class="arrow-btn" onclick="change('per',-1)">▽</button>
+      <div class="attr-icon">👁️</div>
+    </div>
+
+    <div class="attr-card">
+      <div class="attr-label">Apego</div>
+      <button class="arrow-btn" onclick="change('ape',1)">▲</button>
+      <div class="attr-box apego" id="val-ape">0</div>
+      <button class="arrow-btn" onclick="change('ape',-1)">▽</button>
+      <div class="attr-icon">💜</div>
+    </div>
+
+    <div class="attr-card">
+      <div class="attr-label">Justicia</div>
+      <button class="arrow-btn" onclick="change('jus',1)">▲</button>
+      <div class="attr-box justicia" id="val-jus">0</div>
+      <button class="arrow-btn" onclick="change('jus',-1)">▽</button>
+      <div class="attr-icon">⚖️</div>
+    </div>
+
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- Estadísticas derivadas -->
+  <div class="derived-row">
+
+    <!-- Vida: Sube con Fortaleza -->
+    <div class="derived-card hp-card">
+      <div style="position:relative;width:80px;height:80px;display:flex;align-items:center;justify-content:center;">
+        <svg width="80" height="80" viewBox="0 0 80 80" style="position:absolute;top:0;left:0;">
+          <polygon points="40,4 72,22 72,58 40,76 8,58 8,22" fill="#c03020" opacity="0.7" stroke="#e84060" stroke-width="2"/>
+        </svg>
+        <div id="val-hp" style="position:relative;z-index:2;font-family:'Cinzel Decorative',serif;font-size:22px;font-weight:700;color:#fff;">0</div>
+      </div>
+      <div class="derived-label">Vida<br><span style="font-size:9px;color:#b09080;">= Fortaleza</span></div>
+    </div>
+
+    <!-- Alma: Sube con Apego -->
+    <div class="derived-card sp-card">
+      <div style="position:relative;width:80px;height:80px;display:flex;align-items:center;justify-content:center;">
+        <svg width="80" height="80" viewBox="0 0 80 80" style="position:absolute;top:0;left:0;">
+          <polygon points="40,4 72,22 72,58 40,76 8,58 8,22" fill="#6020a0" opacity="0.7" stroke="#a060e0" stroke-width="2"/>
+        </svg>
+        <div id="val-sp" style="position:relative;z-index:2;font-family:'Cinzel Decorative',serif;font-size:22px;font-weight:700;color:#fff;">0</div>
+      </div>
+      <div class="derived-label">Alma<br><span style="font-size:9px;color:#b09080;">= Apego</span></div>
+    </div>
+
+    <!-- Mente: Sube con Percepción -->
+    <div class="derived-card pp-card">
+      <div style="position:relative;width:80px;height:80px;display:flex;align-items:center;justify-content:center;">
+        <svg width="80" height="80" viewBox="0 0 80 80" style="position:absolute;top:0;left:0;">
+          <polygon points="40,4 72,22 72,58 40,76 8,58 8,22" fill="#a08010" opacity="0.8" stroke="#f0d060" stroke-width="2"/>
+        </svg>
+        <div id="val-pp" style="position:relative;z-index:2;font-family:'Cinzel Decorative',serif;font-size:22px;font-weight:700;color:#fff;">0</div>
+      </div>
+      <div class="derived-label">Mente<br><span style="font-size:9px;color:#b09080;">= Percepción</span></div>
+    </div>
+
+    <!-- Dados extras -->
+    <div class="derived-card dice-card">
+      <svg width="60" height="60" viewBox="0 0 80 80" style="margin-bottom:4px">
+        <rect x="8" y="8" width="64" height="64" rx="12" fill="#a08840" opacity="0.6" stroke="#c8a830" stroke-width="2"/>
+        <circle cx="26" cy="26" r="5" fill="#ffe090"/>
+        <circle cx="54" cy="26" r="5" fill="#ffe090"/>
+        <circle cx="40" cy="40" r="5" fill="#ffe090"/>
+        <circle cx="26" cy="54" r="5" fill="#ffe090"/>
+        <circle cx="54" cy="54" r="5" fill="#ffe090"/>
+      </svg>
+      <div class="dice-value" id="val-dice">0</div>
+      <div class="dice-label">Dados extras<br><span style="font-size:9px">+1 por cada atributo<br>que supere múltiplo de 10</span></div>
+    </div>
+
+  </div>
+
+  <!-- Honor: Sube con Justicia -->
+  <div style="display:flex;justify-content:center;margin-top:16px;">
+    <div class="derived-card">
+      <div style="position:relative;width:80px;height:80px;display:flex;align-items:center;justify-content:center;">
+        <svg width="80" height="80" viewBox="0 0 80 80" style="position:absolute;top:0;left:0;">
+          <polygon points="40,4 72,22 72,58 40,76 8,58 8,22" fill="#108060" opacity="0.7" stroke="#20d0a0" stroke-width="2"/>
+        </svg>
+        <div id="val-jp" style="position:relative;z-index:2;font-family:'Cinzel Decorative',serif;font-size:22px;font-weight:700;color:#fff;">0</div>
+      </div>
+      <div class="derived-label" style="text-align:center">Honor<br><span style="font-size:9px;color:#b09080;">= Justicia</span></div>
+    </div>
+  </div>
+
+  <button class="reset-btn" onclick="resetAll()">✦ Reiniciar todo ✦</button>
+</div>
+
+<script>
+const stats = { for: 0, per: 0, ape: 0, jus: 0 };
+
+function change(attr, delta) {
+  const next = Math.max(0, stats[attr] + delta);
+  stats[attr] = next;
+  const el = document.getElementById('val-' + attr);
+  el.textContent = next;
+  el.classList.remove('flash');
+  void el.offsetWidth;
+  el.classList.add('flash');
+  updateDerived();
+}
+
+function updateDerived() {
+  document.getElementById('val-hp').textContent = stats.for;
+  document.getElementById('val-sp').textContent = stats.ape;
+  document.getElementById('val-pp').textContent = stats.per;
+  document.getElementById('val-jp').textContent = stats.jus;
+  let dice = 0;
+  ['for','per','ape','jus'].forEach(attr => {
+    const v = stats[attr];
+    dice += Math.floor(v / 10);
+  });
+  document.getElementById('val-dice').textContent = dice;
+}
+
+function resetAll() {
+  ['for','per','ape','jus'].forEach(a => { stats[a] = 0; });
+  ['for','per','ape','jus'].forEach(a => { document.getElementById('val-' + a).textContent = 0; });
+  document.getElementById('charName').value = '';
+  updateDerived();
+}
+
+updateDerived();
+</script>
+</body>
+</html>
